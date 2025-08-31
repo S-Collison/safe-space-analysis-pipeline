@@ -1,0 +1,14 @@
+{
+  "model": "small",                 // tiny, base, small, medium (pick per your CPU/GPU)
+  "device": "cpu",                  // "cpu" or "cuda"
+  "compute_type": "int8_float16",   // for cpu: "int8_float16" or "int8"; for gpu: "float16"
+  "roots": [
+    "/mnt/audio_nas/upstairs/processed",
+    "/mnt/audio_nas/floor1/processed"
+  ],
+  "pattern": "*_beam_clean.flac",
+  "csv_dirname": "stt",             // store CSV alongside audio in subdir "stt"
+  "lang": "en",                     // or null for auto
+  "max_concurrency": 1              // keep 1 unless you have lots of CPU/GPU
+}
+

@@ -1,0 +1,11 @@
+# /etc/systemd/system/asr-worker.timer
+[Unit]
+Description=Run ASR worker every 3 minutes
+[Timer]
+OnBootSec=40s
+OnUnitActiveSec=3min
+AccuracySec=20s
+Unit=asr-worker.service
+[Install]
+WantedBy=timers.target
+

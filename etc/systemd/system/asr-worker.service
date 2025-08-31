@@ -1,0 +1,10 @@
+# /etc/systemd/system/asr-worker.service
+[Unit]
+Description=Transcribe new processed segments to CSV (faster-whisper)
+
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+ExecStart=/opt/asr/bin/asr_worker.py
+

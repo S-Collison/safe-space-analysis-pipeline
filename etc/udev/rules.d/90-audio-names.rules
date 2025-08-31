@@ -1,0 +1,6 @@
+SUBSYSTEM=="sound", ACTION=="add", ATTRS{idVendor}=="1397", ATTRS{idProduct}=="00??", \
+  ATTRS{product}=="UMC404HD 192k", SYMLINK+="snd/umc404hd"
+
+# Fallback: match by serial if your unit exposes it (uncomment and adjust):
+# SUBSYSTEM=="sound", ACTION=="add", ATTRS{serial}=="<SERIAL>", SYMLINK+="snd/umc404hd"
+

@@ -1,0 +1,9 @@
+# /etc/systemd/system/audio-process.service
+[Unit]
+Description=Process new raw audio hours (beamform, cancel, denoise, log tones)
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+ExecStart=/opt/audio-system/bin/process_new_up.sh
+

@@ -1,0 +1,10 @@
+[Unit]
+Description=Process & upload new 5–10 min segments
+
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+EnvironmentFile=/opt/audio-system/env.sh
+ExecStart=/opt/audio-system/bin/process_and_upload_new.sh
+

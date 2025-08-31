@@ -1,0 +1,33 @@
+{
+  "fs": 48000,
+
+  "vent_channels": [0, 1, 2],
+  "ref_channel": null,
+  "optional_ref_from_vent": 0,
+
+  "geometry": {
+    "type": "explicit",
+    "mics_xy": [[0.000, 0.0], [1.854, 0.0], [3.962, 0.0]],
+    "speed_of_sound_mps": 343.0
+  },
+
+  "lcmv": {
+    "target_az_deg": 0,
+    "null_az_deg": [90],
+    "n_fft": 512,
+    "epsilon": 1e-3
+  },
+
+  "gating": {
+    "coh_band_hz": [80, 300],
+    "speech_band_hz": [800, 3500],
+    "coh_thresh": 0.50,
+    "ref_speech_ratio_max": 0.35
+  },
+
+  "lms": {
+    "taps": 128,
+    "mu": 0.0006
+  }
+}
+

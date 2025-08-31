@@ -1,0 +1,9 @@
+[Unit]
+Description=Process new down audio hours
+
+[Service]
+Type=oneshot
+User=pi
+Group=pi
+ExecStart=/opt/audio-floor1/bin/process_new_down.sh
+

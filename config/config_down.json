@@ -1,0 +1,45 @@
+{
+  "fs": 48000,
+
+  "io": {
+    "raw_dir": "/data/audio_gf/raw",
+    "log_dir": "/data/audio/logs",
+    "index_csv": "/data/audio/logs/down_index.csv"
+  },
+
+  "piezo_windows": {
+    "channels": [0, 1],
+    "labels": ["west_window", "north_window"],
+    "hp_cut_hz": 200,
+    "tone_band_hz": [7000, 18000],
+    "save_clean_copy": true
+  },
+
+  "ceiling_array": {
+    "channels": [],                       // e.g., [2, 3] when wired
+    "mics_xy": [],                        // e.g., [[0.0,0.0],[1.2,0.0]]
+    "target_az_deg": 0,                   // main look toward their side
+    "null_az_deg": [90],                  // road/front or other nuisance direction(s)
+    "n_fft": 512,
+    "epsilon": 1e-3,
+    "hp_cut_hz": 120,
+    "save_beam": true,
+    "save_clean_copy": true
+  },
+
+  "room_mics": {
+    "channels": [],                       // optional interior air mics on floor 1
+    "labels":   [],
+    "hp_cut_hz": 120,
+    "save_clean_copy": true
+  },
+
+  "ultra_heterodyne": {
+    "channels": [],                       // optional down-mixed parametric/ultrasonic feed
+    "labels":   [],
+    "carrier_band_hz": [16000, 22000],    // search for carriers/sidebands if present
+    "env_lowpass_hz": 3000,               // AM envelope LPF
+    "save_envelope": true
+  }
+}
+

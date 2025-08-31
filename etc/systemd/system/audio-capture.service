@@ -1,0 +1,19 @@
+[Unit]
+Description=Capture to hourly FLAC (RAW EVIDENCE)
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=pi
+Group=pi
+Restart=always
+RestartSec=3
+ExecStart=/usr/bin/ffmpeg -hide_banner -nostats \
+  -f alsa -ac 4 -channels 4 -sample_fmt s32 -ar 48000 -i hw:UMC404HD,0 \
+  -map 0:a -f segment -segment_time 3600 -reset_timestamps 1 \
+  -c:a flac /data/audio/raw/%Y-%m-%d_%H-00-00_Nch.flac
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
+
